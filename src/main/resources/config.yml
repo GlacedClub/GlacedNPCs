@@ -1,0 +1,69 @@
+# ┌──────────────────────────────────────────────┐
+# │                  GlacedNPCs                  │
+# │          Packet NPCs and holograms           │
+# └──────────────────────────────────────────────┘
+#
+# Colors work everywhere: &b legacy codes, &#7DD3FC hex colors and
+# <gradient:#7DD3FC:#FFFFFF>gradients</gradient>.
+
+# Language file in plugins/GlacedNPCs/lang/ (en, it, or your own copy).
+language: en
+
+npc:
+  # Blocks from which players see NPCs.
+  view-distance: 48
+  # Blocks within which NPCs turn their head toward players.
+  look-distance: 8
+  # Ticks between checks of which NPCs each player should see.
+  update-interval: 10
+  # Milliseconds a player waits between two clicks on the same NPC.
+  click-cooldown-ms: 400
+  # Name given to new NPCs. {name} is the NPC id.
+  default-name: "&#7DD3FC{name}"
+  # Owners (and admins) open the editor with shift + right click.
+  shift-click-editor: true
+
+hologram:
+  view-distance: 48
+  # Height of a text line, in blocks. Item lines take twice as much.
+  line-spacing: 0.28
+  # Ticks between PlaceholderAPI updates.
+  refresh-interval: 20
+  text-shadow: true
+
+skins:
+  # Needed only for skins from an image link. Get a key at https://account.mineskin.org
+  mineskin-key: ""
+  # Minutes a skin fetched by player name is kept in memory.
+  cache-minutes: 60
+
+# NPCs that players place with the generator item (/npc give <player>).
+player-npcs:
+  enabled: true
+  # NPCs a player can own. Raise it per player with glacednpcs.limit.<amount>.
+  default-limit: 1
+  # Only inside WorldGuard regions (ProtectionStones included) the player belongs to.
+  # Without WorldGuard and with this on, players cannot place NPCs.
+  require-region: true
+  # owner: the player must own the region. member: being a member is enough.
+  region-role: owner
+  # Worlds where players can place NPCs. Empty means every world.
+  worlds: []
+  # Give the generator back when an NPC is removed.
+  return-item: true
+  generator:
+    material: ARMOR_STAND
+    custom-model-data: 0
+
+chunk-loader:
+  enabled: true
+  # Chunks kept loaded around an NPC, in every direction.
+  radius: 2
+
+# Needs Vault and an economy plugin.
+shop:
+  enabled: true
+  # Items a shop can list. Players get the size of their highest glacednpcs.shop.size.<size>.
+  sizes: [9, 18, 27, 36, 45]
+  default-size: 9
+  max-price: 1000000000

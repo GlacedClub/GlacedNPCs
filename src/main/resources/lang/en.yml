@@ -1,0 +1,600 @@
+# GlacedNPCs · English
+# &b legacy codes, &#7DD3FC hex colors and <gradient:#7DD3FC:#FFFFFF>gradients</gradient> all work.
+# Words in {braces} are filled in by the plugin.
+
+messages:
+  prefix: "&8[<gradient:#7DD3FC:#E0F2FE>GlacedNPCs</gradient>&8] &f"
+
+  general:
+    no-permission: "&7You don't have permission to do that."
+    players-only: "&7Only players can do that."
+    player-not-found: "&7No online player called &#7DD3FC{player}&7."
+    usage: "&7Usage: &#7DD3FC{usage}"
+    missing-arguments: "&7Some arguments are missing."
+    invalid-id: "&7Ids use 1 to 32 characters: letters, numbers, &#7DD3FC-&7 and &#7DD3FC_&7."
+    invalid-number: "&7Enter a number from &#7DD3FC{min}&7 to &#7DD3FC{max}&7."
+    invalid-line: "&7Enter a line from &#7DD3FC1&7 to &#7DD3FC{max}&7."
+    invalid-option: "&7Choose one of: &#7DD3FC{options}"
+    invalid-color: "&7Use &#7DD3FCnone&7, &#7DD3FCdefault&7 or a color like &#7DD3FC#80000000&7."
+    world-not-loaded: "&7World &#7DD3FC{world}&7 isn't loaded."
+    list-empty: "&7Nothing here yet."
+    list-entry: " &8{number}. &f{value}"
+    reloaded: "&7Config and messages reloaded."
+
+  help:
+    npc:
+      - ""
+      - " <gradient:#7DD3FC:#FFFFFF>&lGlacedNPCs</gradient> &8· &7NPCs"
+      - ""
+      - " &#7DD3FC/{label} create &f<id> [skin] &8· &7create an NPC where you stand"
+      - " &#7DD3FC/{label} edit &f<id> &8· &7open the editor"
+      - " &#7DD3FC/{label} list &8· &7list every NPC"
+      - " &#7DD3FC/{label} select &f[id] &8· &7pick the NPC the other commands act on"
+      - " &#7DD3FC/{label} deselect &8· &7forget the selected NPC"
+      - " &#7DD3FC/{label} remove &f<id> &8· &7remove an NPC"
+      - " &#7DD3FC/{label} tp &f<id> &8· &7teleport to an NPC"
+      - " &#7DD3FC/{label} movehere &f<id> &8· &7move an NPC to you"
+      - " &#7DD3FC/{label} skin &f<id> <player|url|mirror>"
+      - " &#7DD3FC/{label} name &f<id> <text|none>"
+      - " &#7DD3FC/{label} line &f<id> <add|set|remove|clear>"
+      - " &#7DD3FC/{label} pose &f<id> <standing|crouching|sitting|swimming|sleeping>"
+      - " &#7DD3FC/{label} glow &f<id> <color|none>"
+      - " &#7DD3FC/{label} hand &f<id> <off|on_interact|automatic>"
+      - " &#7DD3FC/{label} look &f<id> <true|false>"
+      - " &#7DD3FC/{label} scale &f<id> <0.1-5>"
+      - " &#7DD3FC/{label} phrase &f<id> <add|remove|list|clear|mode>"
+      - " &#7DD3FC/{label} action &f<id> <add|remove|list|clear>"
+      - " &#7DD3FC/{label} permission &f<id> <node|none>"
+      - " &#7DD3FC/{label} chunkloader &f<id> <true|false>"
+      - " &#7DD3FC/{label} give &f<player> [amount] &8· &7give the NPC generator"
+      - " &#7DD3FC/{label} reload"
+      - ""
+    hologram:
+      - ""
+      - " <gradient:#7DD3FC:#FFFFFF>&lGlacedNPCs</gradient> &8· &7Holograms"
+      - ""
+      - " &#7DD3FC/{label} create &f<id> [text] &8· &7create a hologram at your eyes"
+      - " &#7DD3FC/{label} list &8· &7list every hologram"
+      - " &#7DD3FC/{label} remove &f<id>"
+      - " &#7DD3FC/{label} tp &f<id> &8· &#7DD3FC/{label} movehere &f<id>"
+      - " &#7DD3FC/{label} addline &f<id> <text>"
+      - " &#7DD3FC/{label} setline &f<id> <line> <text>"
+      - " &#7DD3FC/{label} insertline &f<id> <line> <text>"
+      - " &#7DD3FC/{label} removeline &f<id> <line>"
+      - " &#7DD3FC/{label} scale &f<id> <0.1-10>"
+      - " &#7DD3FC/{label} background &f<id> <none|default|#AARRGGBB>"
+      - " &#7DD3FC/{label} shadow &f<id> <true|false>"
+      - ""
+      - " &7Write &#7DD3FCitem:diamond &7as a line to show an item."
+      - ""
+
+  npc:
+    created: "&7NPC &#7DD3FC{npc}&7 created. Shift + right click it to edit."
+    removed: "&7NPC &#7DD3FC{npc}&7 removed."
+    updated: "&7NPC &#7DD3FC{npc}&7 updated."
+    exists: "&7An NPC called &#7DD3FC{npc}&7 already exists."
+    not-found: "&7No NPC called &#7DD3FC{npc}&7."
+    no-permission: "&7You can't talk to this NPC."
+    phrase: "&#7DD3FC{npc} &8» &f{phrase}"
+    list:
+      header: "&7NPCs &8(&#7DD3FC{count}&8)"
+      entry: " &8· &#7DD3FC{npc} &8in &7{world} &8· &7owner &f{owner}"
+      empty: "&7There are no NPCs yet."
+    name-set: "&7Name updated."
+    selected: "&7Selected NPC &#7DD3FC{npc}&7. Commands now act on it, no id needed."
+    deselected: "&7No NPC selected anymore."
+    none-selected: "&7No NPC selected. Use &#7DD3FC/npc select <id>&7 or add the id to the command."
+    name-too-long: "&7Names can be up to &#7DD3FC{max}&7 characters."
+    phrase-saved: "&7Phrase saved."
+    phrase-too-long: "&7Phrases can be up to &#7DD3FC{max}&7 characters."
+    action-added: "&7Action added."
+    action-invalid: "&7Write it as &#7DD3FC<left|right|any> <player|console|message|sound|server> <value>&7."
+    equipment-hold-item: "&7Hold the item you want the NPC to wear."
+
+  skin:
+    loading: "&7Loading the skin of &#7DD3FC{skin}&7..."
+    set: "&7Skin set to &#7DD3FC{skin}&7."
+    not-found: "&7Couldn't find a skin for &#7DD3FC{skin}&7."
+    url-disabled: "&7Skins from links need &#7DD3FCskins.mineskin-key&7 in the config."
+
+  prompt:
+    name: "&7Type the new name in chat. &8(&#7DD3FCnone&8 to remove it)"
+    skin: "&7Type a player name or a link to a skin image."
+    phrase: "&7Type the phrase in chat."
+    action: "&7Type the action: &#7DD3FC<left|right|any> <player|console|message|sound|server> <value>"
+    price: "&7Type the price in chat."
+    npc-id: "&7Type the id of the new NPC. &8(letters, numbers, - and _)"
+    hologram-id: "&7Type the id of the new hologram. &8(letters, numbers, - and _)"
+    hologram-line: "&7Type the line in chat. &8(&#7DD3FCitem:diamond&8 shows an item)"
+    cancel-hint: "&8Type &7cancel &8to go back."
+    cancelled: "&7Cancelled."
+    expired: "&7Too slow, nothing was changed."
+
+  generator:
+    placed: "&7Your NPC is ready! Shift + right click it to edit. &8({count}/{limit})"
+    given: "&7Gave &#7DD3FC{amount}&7 NPC generators to &#7DD3FC{player}&7."
+    disabled: "&7Player NPCs are turned off."
+    world: "&7You can't place NPCs in this world."
+    limit: "&7You've reached your limit of &#7DD3FC{limit}&7 NPCs."
+    region: "&7You can only place NPCs inside your own regions."
+
+  shop:
+    bought: "&7Purchase complete."
+    out-of-stock: "&7This item is out of stock."
+    not-enough-money: "&7You don't have enough money."
+    own: "&7You can't buy from your own shop."
+    unavailable: "&7Shops are unavailable right now."
+    full: "&7Your shop is full."
+    hold-item: "&7Hold the item you want to sell."
+    item-added: "&7Item listed."
+    invalid-price: "&7Enter a price above 0 and up to &#7DD3FC{max}&7."
+    restocked: "&7Added &#7DD3FC{amount}&7 items to the stock."
+    nothing-to-restock: "&7You don't have any of this item."
+
+  hologram:
+    created: "&7Hologram &#7DD3FC{hologram}&7 created."
+    removed: "&7Hologram &#7DD3FC{hologram}&7 removed."
+    updated: "&7Hologram &#7DD3FC{hologram}&7 updated."
+    exists: "&7A hologram called &#7DD3FC{hologram}&7 already exists."
+    not-found: "&7No hologram called &#7DD3FC{hologram}&7."
+    default-line: "<gradient:#7DD3FC:#FFFFFF>New hologram</gradient>"
+    list:
+      header: "&7Holograms &8(&#7DD3FC{count}&8)"
+      entry: " &8· &#7DD3FC{hologram} &8in &7{world} &8· &f{lines} &7lines"
+      empty: "&7There are no holograms yet."
+
+options:
+  enabled: "&aEnabled"
+  disabled: "&cDisabled"
+  pose:
+    standing: "Standing"
+    crouching: "Crouching"
+    sitting: "Sitting"
+    swimming: "Swimming"
+    sleeping: "Sleeping"
+  hand:
+    "off": "Off"
+    on-interact: "When clicked"
+    automatic: "Automatic"
+  phrase-mode:
+    random: "Random"
+    sequential: "In order"
+  background:
+    none: "None"
+    default: "Soft"
+    dark: "Dark"
+    custom: "Custom"
+  slot:
+    head: "Head"
+    chest: "Chest"
+    legs: "Legs"
+    feet: "Feet"
+    hand: "Main hand"
+    off-hand: "Off hand"
+
+items:
+  generator:
+    name: "<gradient:#7DD3FC:#FFFFFF>&lNPC Generator</gradient>"
+    lore:
+      - "&8Glaced"
+      - ""
+      - "&7Place a character of your own,"
+      - "&7dress it, make it talk and"
+      - "&7turn it into a shop."
+      - ""
+      - "&#7DD3FC▸ &fRight-click &7a block to place"
+
+menus:
+  common:
+    frame:
+      name: " "
+      lore: []
+    back:
+      name: "&#7DD3FCBack"
+      lore:
+        - "&7Return to the previous menu."
+    none: "&8none"
+    previous-page:
+      name: "&#7DD3FCPrevious page"
+      lore:
+        - "&7Go to page &f{page}&7."
+    next-page:
+      name: "&#7DD3FCNext page"
+      lore:
+        - "&7Go to page &f{page}&7."
+
+  confirm:
+    title: "&8Are you sure?"
+    "yes":
+      name: "&aConfirm"
+      lore:
+        - "&7Removes &f{subject}&7."
+        - ""
+        - "&cThis cannot be undone."
+    "no":
+      name: "&cCancel"
+      lore:
+        - "&7Keep everything as it is."
+
+  editor:
+    title: "&8Editing NPC &#38BDF8» &8{npc}"
+    name:
+      name: "&#7DD3FCName"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7The name shown above the NPC."
+        - ""
+        - "&7Current: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to change it"
+    skin:
+      name: "&#7DD3FCAppearance"
+      mirror: "&fEach viewer's own skin"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Wear the skin of any player"
+        - "&7or an image link."
+        - ""
+        - "&7Current: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to change the skin"
+        - "&#7DD3FC▸ &fRight-click &7to mirror each viewer"
+    pose:
+      name: "&#7DD3FCPose"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7How your NPC stands."
+        - ""
+        - "&7Current: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7next pose"
+        - "&#7DD3FC▸ &fRight-click &7previous pose"
+    phrases:
+      name: "&#7DD3FCGreeting Phrases"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7What players read when they"
+        - "&7click your NPC."
+        - ""
+        - "&7Phrases: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to manage the phrases"
+    hand:
+      name: "&#7DD3FCHand Movement"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Makes your NPC swing its arm."
+        - ""
+        - "&7Mode: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to change the mode"
+    look:
+      name: "&#7DD3FCLook at Players"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Your NPC turns its head toward"
+        - "&7whoever comes close."
+        - ""
+        - "&7Status: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to toggle"
+    glow:
+      name: "&#7DD3FCGlow"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7An outline visible through walls."
+        - ""
+        - "&7Color: {value}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7next color"
+        - "&#7DD3FC▸ &fRight-click &7previous color"
+    equipment:
+      name: "&#7DD3FCEquipment"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Dress your NPC with armor"
+        - "&7and items in its hands."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to open"
+    chunk-loader:
+      name: "&#7DD3FCChunk Loader"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Keeps chunks loaded in a"
+        - "&#7DD3FC{radius} chunk radius &7around your NPC."
+        - ""
+        - "&7Status: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to toggle"
+    shop:
+      name: "&#7DD3FCShop"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Sell items to the players"
+        - "&7who right click your NPC."
+        - ""
+        - "&7Status: {value}"
+        - "&7Items: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to manage the shop"
+    actions:
+      name: "&#7DD3FCClick Actions"
+      lore:
+        - "&8Admin"
+        - ""
+        - "&7Commands, messages, sounds and"
+        - "&7server switches run on click."
+        - ""
+        - "&7Actions: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to manage the actions"
+    scale:
+      name: "&#7DD3FCSize"
+      lore:
+        - "&8Admin"
+        - ""
+        - "&7Makes your NPC smaller or giant."
+        - ""
+        - "&7Current: &fx{value}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7+0.1 &8(shift +1)"
+        - "&#7DD3FC▸ &fRight-click &7-0.1 &8(shift -1)"
+    remove:
+      name: "&cRemove NPC"
+      lore:
+        - "&cWARNING: this cannot be undone!"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to remove this NPC"
+
+  editor-done:
+    name: "&aDone"
+    lore:
+      - "&7Close the editor. Every change is"
+      - "&7already saved."
+  npc-list:
+    title: "&8NPCs &#38BDF8» &8{count}"
+    entry:
+      name: "&#7DD3FC{npc}"
+      lore:
+        - "&8NPC"
+        - ""
+        - "&7Name: &f{name}"
+        - "&7Owner: &f{owner}"
+        - "&7Where: &f{world} {x} {y} {z}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to edit"
+        - "&#7DD3FC▸ &fRight-click &7to teleport"
+    create:
+      name: "&aCreate NPC"
+      lore:
+        - "&7Creates an NPC where you stand."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to choose its id"
+    holograms:
+      name: "&#7DD3FCHolograms"
+      lore:
+        - "&7Manage floating text and items."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to open"
+    reload:
+      name: "&#7DD3FCReload"
+      lore:
+        - "&7Reloads the config and the language."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to reload"
+
+  hologram-list:
+    title: "&8Holograms &#38BDF8» &8{count}"
+    entry:
+      name: "&#7DD3FC{hologram}"
+      lore:
+        - "&8Hologram"
+        - ""
+        - "&f{preview}"
+        - ""
+        - "&7Lines: &f{lines}"
+        - "&7Where: &f{world} {x} {y} {z}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to edit"
+        - "&#7DD3FC▸ &fRight-click &7to teleport"
+    create:
+      name: "&aCreate Hologram"
+      lore:
+        - "&7Creates a hologram at your eyes."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to choose its id"
+    npcs:
+      name: "&#7DD3FCNPCs"
+      lore:
+        - "&7Manage NPCs."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to open"
+
+  hologram-editor:
+    title: "&8Editing hologram &#38BDF8» &8{hologram}"
+    lines:
+      name: "&#7DD3FCLines"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Text and items shown, from top to bottom."
+        - ""
+        - "&7Lines: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to manage the lines"
+    scale:
+      name: "&#7DD3FCSize"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Current: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7+0.1 &8(&fShift &7+1&8)"
+        - "&#7DD3FC▸ &fRight-click &7-0.1 &8(&fShift &7-1&8)"
+    background:
+      name: "&#7DD3FCBackground"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Current: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to change it"
+    shadow:
+      name: "&#7DD3FCText Shadow"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Current: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to toggle"
+    move:
+      name: "&#7DD3FCMove Here"
+      lore:
+        - "&7Moves the hologram to where you stand."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to move it"
+    teleport:
+      name: "&#7DD3FCTeleport"
+      lore:
+        - "&7Go to the hologram."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to teleport"
+    remove:
+      name: "&cRemove Hologram"
+      lore:
+        - "&7Deletes this hologram."
+        - ""
+        - "&#7DD3FC▸ &fClick &7to remove it"
+
+  hologram-lines:
+    title: "&8Hologram lines &#38BDF8» &8{hologram}"
+    entry:
+      name: "&#7DD3FCLine #{number}"
+      lore:
+        - "&f{line}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to edit"
+        - "&#7DD3FC▸ &fShift-click &7to insert above"
+        - "&#7DD3FC▸ &fRight-click &7to remove"
+    add:
+      name: "&aAdd Line"
+      lore:
+        - "&#7DD3FC▸ &fClick &7to write a new line"
+
+  phrases:
+    title: "&8NPC Phrases &#38BDF8» &8{npc}"
+    clear-subject: "every phrase"
+    entry:
+      name: "&#7DD3FCPhrase #{number}"
+      lore:
+        - "&f{phrase}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to edit"
+        - "&#7DD3FC▸ &fRight-click &7to remove"
+    add:
+      name: "&aAdd Phrase"
+      lore:
+        - "&#7DD3FC▸ &fClick &7to write a new phrase"
+    mode:
+      name: "&#7DD3FCOrder"
+      lore:
+        - "&7Mode: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to switch"
+    clear:
+      name: "&cClear All Phrases"
+      lore:
+        - "&cWARNING: this cannot be undone!"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to clear every phrase"
+
+  equipment:
+    title: "&8NPC Equipment &#38BDF8» &8{npc}"
+    empty:
+      name: "&#7DD3FC{slot}"
+      lore:
+        - "&7Empty."
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to use the item in your hand"
+    worn:
+      lore:
+        - ""
+        - "&8{slot}"
+        - "&#7DD3FC▸ &fLeft-click &7to use the item in your hand"
+        - "&#7DD3FC▸ &fRight-click &7to empty the slot"
+
+  actions:
+    title: "&8Click Actions &#38BDF8» &8{npc}"
+    entry:
+      name: "&#7DD3FCAction #{number}"
+      lore:
+        - "&7Click: &f{click}"
+        - "&7Type: &f{type}"
+        - "&7Value: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fRight-click &7to remove"
+    add:
+      name: "&aAdd Action"
+      lore:
+        - "&7Example: &fright console give {player} diamond"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to write a new action"
+
+  shop:
+    title: "&8Shop &#38BDF8» &8{npc}"
+    unlimited: "∞"
+    empty:
+      name: "&#7DD3FCNothing for sale"
+      lore:
+        - "&7Come back later."
+    entry:
+      lore:
+        - ""
+        - "&7Price: &#7DD3FC{price}"
+        - "&7Stock: &f{stock}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to buy one"
+        - "&#7DD3FC▸ &fShift-click &7to buy a stack"
+
+  shop-editor:
+    title: "&8Shop Editor &#38BDF8» &8{npc}"
+    entry:
+      lore:
+        - ""
+        - "&7Price: &#7DD3FC{price}"
+        - "&7Stock: &f{stock}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to change the price"
+        - "&#7DD3FC▸ &fShift-click &7to restock from your inventory"
+        - "&#7DD3FC▸ &fRight-click &7to take it back"
+      admin-lore:
+        - ""
+        - "&7Price: &#7DD3FC{price}"
+        - "&7Stock: &f{stock}"
+        - ""
+        - "&#7DD3FC▸ &fLeft-click &7to change the price"
+        - "&#7DD3FC▸ &fRight-click &7to remove it"
+    add:
+      name: "&aList Held Item"
+      lore:
+        - "&7Sell the item in your hand."
+        - ""
+        - "&7Listed: &f{count}&8/&f{capacity}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to set its price"
+    toggle:
+      name: "&#7DD3FCShop Status"
+      lore:
+        - "&7Status: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClick &7to toggle"

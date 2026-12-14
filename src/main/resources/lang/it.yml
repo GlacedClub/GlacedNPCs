@@ -1,0 +1,600 @@
+# GlacedNPCs · Italiano
+# Funzionano i codici &b, i colori hex &#7DD3FC e i <gradient:#7DD3FC:#FFFFFF>gradienti</gradient>.
+# Le parole tra {graffe} le inserisce il plugin.
+
+messages:
+  prefix: "&8[<gradient:#7DD3FC:#E0F2FE>GlacedNPCs</gradient>&8] &f"
+
+  general:
+    no-permission: "&7Non hai il permesso per farlo."
+    players-only: "&7Solo i giocatori possono farlo."
+    player-not-found: "&7Nessun giocatore online di nome &#7DD3FC{player}&7."
+    usage: "&7Uso: &#7DD3FC{usage}"
+    missing-arguments: "&7Mancano alcuni argomenti."
+    invalid-id: "&7Gli id hanno da 1 a 32 caratteri: lettere, numeri, &#7DD3FC-&7 e &#7DD3FC_&7."
+    invalid-number: "&7Inserisci un numero da &#7DD3FC{min}&7 a &#7DD3FC{max}&7."
+    invalid-line: "&7Inserisci una riga da &#7DD3FC1&7 a &#7DD3FC{max}&7."
+    invalid-option: "&7Scegli tra: &#7DD3FC{options}"
+    invalid-color: "&7Usa &#7DD3FCnone&7, &#7DD3FCdefault&7 o un colore come &#7DD3FC#80000000&7."
+    world-not-loaded: "&7Il mondo &#7DD3FC{world}&7 non è caricato."
+    list-empty: "&7Ancora niente qui."
+    list-entry: " &8{number}. &f{value}"
+    reloaded: "&7Config e messaggi ricaricati."
+
+  help:
+    npc:
+      - ""
+      - " <gradient:#7DD3FC:#FFFFFF>&lGlacedNPCs</gradient> &8· &7NPC"
+      - ""
+      - " &#7DD3FC/{label} create &f<id> [skin] &8· &7crea un NPC dove sei"
+      - " &#7DD3FC/{label} edit &f<id> &8· &7apri l'editor"
+      - " &#7DD3FC/{label} list &8· &7elenca gli NPC"
+      - " &#7DD3FC/{label} select &f[id] &8· &7scegli l'NPC su cui agiscono gli altri comandi"
+      - " &#7DD3FC/{label} deselect &8· &7dimentica l'NPC selezionato"
+      - " &#7DD3FC/{label} remove &f<id> &8· &7rimuovi un NPC"
+      - " &#7DD3FC/{label} tp &f<id> &8· &7teletrasportati da un NPC"
+      - " &#7DD3FC/{label} movehere &f<id> &8· &7sposta un NPC da te"
+      - " &#7DD3FC/{label} skin &f<id> <player|url|mirror>"
+      - " &#7DD3FC/{label} name &f<id> <text|none>"
+      - " &#7DD3FC/{label} line &f<id> <add|set|remove|clear>"
+      - " &#7DD3FC/{label} pose &f<id> <standing|crouching|sitting|swimming|sleeping>"
+      - " &#7DD3FC/{label} glow &f<id> <color|none>"
+      - " &#7DD3FC/{label} hand &f<id> <off|on_interact|automatic>"
+      - " &#7DD3FC/{label} look &f<id> <true|false>"
+      - " &#7DD3FC/{label} scale &f<id> <0.1-5>"
+      - " &#7DD3FC/{label} phrase &f<id> <add|remove|list|clear|mode>"
+      - " &#7DD3FC/{label} action &f<id> <add|remove|list|clear>"
+      - " &#7DD3FC/{label} permission &f<id> <node|none>"
+      - " &#7DD3FC/{label} chunkloader &f<id> <true|false>"
+      - " &#7DD3FC/{label} give &f<player> [amount] &8· &7dai il generatore di NPC"
+      - " &#7DD3FC/{label} reload"
+      - ""
+    hologram:
+      - ""
+      - " <gradient:#7DD3FC:#FFFFFF>&lGlacedNPCs</gradient> &8· &7Ologrammi"
+      - ""
+      - " &#7DD3FC/{label} create &f<id> [text] &8· &7crea un ologramma all'altezza degli occhi"
+      - " &#7DD3FC/{label} list &8· &7elenca gli ologrammi"
+      - " &#7DD3FC/{label} remove &f<id>"
+      - " &#7DD3FC/{label} tp &f<id> &8· &#7DD3FC/{label} movehere &f<id>"
+      - " &#7DD3FC/{label} addline &f<id> <text>"
+      - " &#7DD3FC/{label} setline &f<id> <line> <text>"
+      - " &#7DD3FC/{label} insertline &f<id> <line> <text>"
+      - " &#7DD3FC/{label} removeline &f<id> <line>"
+      - " &#7DD3FC/{label} scale &f<id> <0.1-10>"
+      - " &#7DD3FC/{label} background &f<id> <none|default|#AARRGGBB>"
+      - " &#7DD3FC/{label} shadow &f<id> <true|false>"
+      - ""
+      - " &7Scrivi &#7DD3FCitem:diamond &7come riga per mostrare un oggetto."
+      - ""
+
+  npc:
+    created: "&7NPC &#7DD3FC{npc}&7 creato. Shift + click destro per modificarlo."
+    removed: "&7NPC &#7DD3FC{npc}&7 rimosso."
+    updated: "&7NPC &#7DD3FC{npc}&7 aggiornato."
+    exists: "&7Esiste già un NPC di nome &#7DD3FC{npc}&7."
+    not-found: "&7Nessun NPC di nome &#7DD3FC{npc}&7."
+    no-permission: "&7Non puoi parlare con questo NPC."
+    phrase: "&#7DD3FC{npc} &8» &f{phrase}"
+    list:
+      header: "&7NPC &8(&#7DD3FC{count}&8)"
+      entry: " &8· &#7DD3FC{npc} &8in &7{world} &8· &7proprietario &f{owner}"
+      empty: "&7Non ci sono ancora NPC."
+    name-set: "&7Nome aggiornato."
+    selected: "&7NPC &#7DD3FC{npc}&7 selezionato. Ora i comandi agiscono su di lui, senza id."
+    deselected: "&7Nessun NPC selezionato."
+    none-selected: "&7Nessun NPC selezionato. Usa &#7DD3FC/npc select <id>&7 oppure aggiungi l'id al comando."
+    name-too-long: "&7Il nome può avere al massimo &#7DD3FC{max}&7 caratteri."
+    phrase-saved: "&7Frase salvata."
+    phrase-too-long: "&7Le frasi possono avere al massimo &#7DD3FC{max}&7 caratteri."
+    action-added: "&7Azione aggiunta."
+    action-invalid: "&7Scrivila così: &#7DD3FC<left|right|any> <player|console|message|sound|server> <valore>&7."
+    equipment-hold-item: "&7Tieni in mano l'oggetto da far indossare all'NPC."
+
+  skin:
+    loading: "&7Carico la skin di &#7DD3FC{skin}&7..."
+    set: "&7Skin impostata: &#7DD3FC{skin}&7."
+    not-found: "&7Nessuna skin trovata per &#7DD3FC{skin}&7."
+    url-disabled: "&7Per le skin da link serve &#7DD3FCskins.mineskin-key&7 nel config."
+
+  prompt:
+    name: "&7Scrivi il nuovo nome in chat. &8(&#7DD3FCnone&8 per toglierlo)"
+    skin: "&7Scrivi il nome di un giocatore o il link di un'immagine skin."
+    phrase: "&7Scrivi la frase in chat."
+    action: "&7Scrivi l'azione: &#7DD3FC<left|right|any> <player|console|message|sound|server> <valore>"
+    price: "&7Scrivi il prezzo in chat."
+    npc-id: "&7Scrivi l'id del nuovo NPC. &8(lettere, numeri, - e _)"
+    hologram-id: "&7Scrivi l'id del nuovo ologramma. &8(lettere, numeri, - e _)"
+    hologram-line: "&7Scrivi la riga in chat. &8(&#7DD3FCitem:diamond&8 mostra un oggetto)"
+    cancel-hint: "&8Scrivi &7cancel &8per tornare indietro."
+    cancelled: "&7Annullato."
+    expired: "&7Tempo scaduto, non è cambiato niente."
+
+  generator:
+    placed: "&7Il tuo NPC è pronto! Shift + click destro per modificarlo. &8({count}/{limit})"
+    given: "&7Dati &#7DD3FC{amount}&7 generatori di NPC a &#7DD3FC{player}&7."
+    disabled: "&7Gli NPC dei giocatori sono disattivati."
+    world: "&7Non puoi piazzare NPC in questo mondo."
+    limit: "&7Hai raggiunto il limite di &#7DD3FC{limit}&7 NPC."
+    region: "&7Puoi piazzare NPC solo dentro le tue regioni."
+
+  shop:
+    bought: "&7Acquisto completato."
+    out-of-stock: "&7Questo oggetto è esaurito."
+    not-enough-money: "&7Non hai abbastanza soldi."
+    own: "&7Non puoi comprare dal tuo negozio."
+    unavailable: "&7I negozi non sono disponibili ora."
+    full: "&7Il tuo negozio è pieno."
+    hold-item: "&7Tieni in mano l'oggetto da vendere."
+    item-added: "&7Oggetto messo in vendita."
+    invalid-price: "&7Inserisci un prezzo sopra 0 e fino a &#7DD3FC{max}&7."
+    restocked: "&7Aggiunti &#7DD3FC{amount}&7 oggetti alle scorte."
+    nothing-to-restock: "&7Non hai nessuno di questi oggetti."
+
+  hologram:
+    created: "&7Ologramma &#7DD3FC{hologram}&7 creato."
+    removed: "&7Ologramma &#7DD3FC{hologram}&7 rimosso."
+    updated: "&7Ologramma &#7DD3FC{hologram}&7 aggiornato."
+    exists: "&7Esiste già un ologramma di nome &#7DD3FC{hologram}&7."
+    not-found: "&7Nessun ologramma di nome &#7DD3FC{hologram}&7."
+    default-line: "<gradient:#7DD3FC:#FFFFFF>Nuovo ologramma</gradient>"
+    list:
+      header: "&7Ologrammi &8(&#7DD3FC{count}&8)"
+      entry: " &8· &#7DD3FC{hologram} &8in &7{world} &8· &f{lines} &7righe"
+      empty: "&7Non ci sono ancora ologrammi."
+
+options:
+  enabled: "&aAttivo"
+  disabled: "&cDisattivo"
+  pose:
+    standing: "In piedi"
+    crouching: "Accovacciato"
+    sitting: "Seduto"
+    swimming: "A nuoto"
+    sleeping: "Sdraiato"
+  hand:
+    "off": "Spento"
+    on-interact: "Al click"
+    automatic: "Automatico"
+  phrase-mode:
+    random: "Casuale"
+    sequential: "In ordine"
+  background:
+    none: "Nessuno"
+    default: "Leggero"
+    dark: "Scuro"
+    custom: "Personalizzato"
+  slot:
+    head: "Testa"
+    chest: "Petto"
+    legs: "Gambe"
+    feet: "Piedi"
+    hand: "Mano principale"
+    off-hand: "Mano secondaria"
+
+items:
+  generator:
+    name: "<gradient:#7DD3FC:#FFFFFF>&lGeneratore di NPC</gradient>"
+    lore:
+      - "&8Glaced"
+      - ""
+      - "&7Piazza un personaggio tuo,"
+      - "&7vestilo, fallo parlare e"
+      - "&7trasformalo in un negozio."
+      - ""
+      - "&#7DD3FC▸ &fClick destro &7su un blocco per piazzarlo"
+
+menus:
+  common:
+    frame:
+      name: " "
+      lore: []
+    back:
+      name: "&#7DD3FCIndietro"
+      lore:
+        - "&7Torna al menu precedente."
+    none: "&8nessuno"
+    previous-page:
+      name: "&#7DD3FCPagina precedente"
+      lore:
+        - "&7Vai a pagina &f{page}&7."
+    next-page:
+      name: "&#7DD3FCPagina successiva"
+      lore:
+        - "&7Vai a pagina &f{page}&7."
+
+  confirm:
+    title: "&8Sei sicuro?"
+    "yes":
+      name: "&aConferma"
+      lore:
+        - "&7Rimuove &f{subject}&7."
+        - ""
+        - "&cNon si può annullare."
+    "no":
+      name: "&cAnnulla"
+      lore:
+        - "&7Lascia tutto com'è."
+
+  editor:
+    title: "&8Modifica NPC &#38BDF8» &8{npc}"
+    name:
+      name: "&#7DD3FCNome"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Il nome mostrato sopra l'NPC."
+        - ""
+        - "&7Attuale: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per cambiarlo"
+    skin:
+      name: "&#7DD3FCAspetto"
+      mirror: "&fLa skin di chi guarda"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Indossa la skin di un giocatore"
+        - "&7o di un link a un'immagine."
+        - ""
+        - "&7Attuale: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per cambiare skin"
+        - "&#7DD3FC▸ &fClick destro &7per riflettere chi guarda"
+    pose:
+      name: "&#7DD3FCPosa"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Come sta il tuo NPC."
+        - ""
+        - "&7Attuale: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7posa successiva"
+        - "&#7DD3FC▸ &fClick destro &7posa precedente"
+    phrases:
+      name: "&#7DD3FCFrasi di Saluto"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Cosa leggono i giocatori"
+        - "&7quando cliccano il tuo NPC."
+        - ""
+        - "&7Frasi: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per gestire le frasi"
+    hand:
+      name: "&#7DD3FCMovimento della Mano"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Il tuo NPC muove il braccio."
+        - ""
+        - "&7Modalità: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per cambiare modalità"
+    look:
+      name: "&#7DD3FCGuarda i Giocatori"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Il tuo NPC gira la testa verso"
+        - "&7chi si avvicina."
+        - ""
+        - "&7Stato: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per attivare o disattivare"
+    glow:
+      name: "&#7DD3FCBagliore"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Un contorno visibile attraverso i muri."
+        - ""
+        - "&7Colore: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7colore successivo"
+        - "&#7DD3FC▸ &fClick destro &7colore precedente"
+    equipment:
+      name: "&#7DD3FCEquipaggiamento"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Vesti il tuo NPC con armature"
+        - "&7e oggetti in mano."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per aprire"
+    chunk-loader:
+      name: "&#7DD3FCChunk Loader"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Tiene caricati i chunk in un"
+        - "&7raggio di &#7DD3FC{radius} chunk &7dal tuo NPC."
+        - ""
+        - "&7Stato: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per attivare o disattivare"
+    shop:
+      name: "&#7DD3FCNegozio"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Vendi oggetti ai giocatori che"
+        - "&7cliccano col destro il tuo NPC."
+        - ""
+        - "&7Stato: {value}"
+        - "&7Oggetti: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per gestire il negozio"
+    actions:
+      name: "&#7DD3FCAzioni al Click"
+      lore:
+        - "&8Admin"
+        - ""
+        - "&7Comandi, messaggi, suoni e cambi"
+        - "&7di server eseguiti al click."
+        - ""
+        - "&7Azioni: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per gestire le azioni"
+    scale:
+      name: "&#7DD3FCDimensione"
+      lore:
+        - "&8Admin"
+        - ""
+        - "&7Rende il tuo NPC più piccolo o gigante."
+        - ""
+        - "&7Current: &fx{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7+0.1 &8(shift +1)"
+        - "&#7DD3FC▸ &fClick destro &7-0.1 &8(shift -1)"
+    remove:
+      name: "&cRimuovi NPC"
+      lore:
+        - "&cATTENZIONE: non si può annullare!"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per rimuovere questo NPC"
+
+  editor-done:
+    name: "&aFatto"
+    lore:
+      - "&7Chiude l'editor. Ogni modifica è"
+      - "&7già salvata."
+  npc-list:
+    title: "&8NPC &#38BDF8» &8{count}"
+    entry:
+      name: "&#7DD3FC{npc}"
+      lore:
+        - "&8NPC"
+        - ""
+        - "&7Nome: &f{name}"
+        - "&7Proprietario: &f{owner}"
+        - "&7Dove: &f{world} {x} {y} {z}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per modificarlo"
+        - "&#7DD3FC▸ &fClick destro &7per teletrasportarti"
+    create:
+      name: "&aCrea NPC"
+      lore:
+        - "&7Crea un NPC dove ti trovi."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per scegliere l'id"
+    holograms:
+      name: "&#7DD3FCOlogrammi"
+      lore:
+        - "&7Gestisci testi e oggetti fluttuanti."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per aprire"
+    reload:
+      name: "&#7DD3FCRicarica"
+      lore:
+        - "&7Ricarica config e lingua."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per ricaricare"
+
+  hologram-list:
+    title: "&8Ologrammi &#38BDF8» &8{count}"
+    entry:
+      name: "&#7DD3FC{hologram}"
+      lore:
+        - "&8Ologramma"
+        - ""
+        - "&f{preview}"
+        - ""
+        - "&7Righe: &f{lines}"
+        - "&7Dove: &f{world} {x} {y} {z}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per modificarlo"
+        - "&#7DD3FC▸ &fClick destro &7per teletrasportarti"
+    create:
+      name: "&aCrea Ologramma"
+      lore:
+        - "&7Crea un ologramma all'altezza degli occhi."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per scegliere l'id"
+    npcs:
+      name: "&#7DD3FCNPC"
+      lore:
+        - "&7Gestisci gli NPC."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per aprire"
+
+  hologram-editor:
+    title: "&8Modifica ologramma &#38BDF8» &8{hologram}"
+    lines:
+      name: "&#7DD3FCRighe"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Testi e oggetti mostrati, dall'alto in basso."
+        - ""
+        - "&7Righe: &f{count}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per gestire le righe"
+    scale:
+      name: "&#7DD3FCDimensione"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Attuale: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7+0.1 &8(&fShift &7+1&8)"
+        - "&#7DD3FC▸ &fClick destro &7-0.1 &8(&fShift &7-1&8)"
+    background:
+      name: "&#7DD3FCSfondo"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Attuale: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per cambiarlo"
+    shadow:
+      name: "&#7DD3FCOmbra del Testo"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Attuale: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per attivarla o disattivarla"
+    move:
+      name: "&#7DD3FCSposta Qui"
+      lore:
+        - "&7Sposta l'ologramma dove ti trovi."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per spostarlo"
+    teleport:
+      name: "&#7DD3FCTeletrasporto"
+      lore:
+        - "&7Vai dall'ologramma."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per teletrasportarti"
+    remove:
+      name: "&cElimina Ologramma"
+      lore:
+        - "&7Cancella questo ologramma."
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per eliminarlo"
+
+  hologram-lines:
+    title: "&8Righe ologramma &#38BDF8» &8{hologram}"
+    entry:
+      name: "&#7DD3FCRiga #{number}"
+      lore:
+        - "&f{line}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per modificarla"
+        - "&#7DD3FC▸ &fShift-click &7per inserirne una sopra"
+        - "&#7DD3FC▸ &fClick destro &7per rimuoverla"
+    add:
+      name: "&aAggiungi Riga"
+      lore:
+        - "&#7DD3FC▸ &fClicca &7per scrivere una nuova riga"
+
+  phrases:
+    title: "&8Frasi NPC &#38BDF8» &8{npc}"
+    clear-subject: "tutte le frasi"
+    entry:
+      name: "&#7DD3FCFrase #{number}"
+      lore:
+        - "&f{phrase}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per modificare"
+        - "&#7DD3FC▸ &fClick destro &7per rimuovere"
+    add:
+      name: "&aAggiungi Frase"
+      lore:
+        - "&#7DD3FC▸ &fClicca &7per scrivere una nuova frase"
+    mode:
+      name: "&#7DD3FCOrdine"
+      lore:
+        - "&7Modalità: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per cambiare"
+    clear:
+      name: "&cCancella Tutte le Frasi"
+      lore:
+        - "&cATTENZIONE: non si può annullare!"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per cancellarle tutte"
+
+  equipment:
+    title: "&8Equipaggiamento NPC &#38BDF8» &8{npc}"
+    empty:
+      name: "&#7DD3FC{slot}"
+      lore:
+        - "&7Vuoto."
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per usare l'oggetto in mano"
+    worn:
+      lore:
+        - ""
+        - "&8{slot}"
+        - "&#7DD3FC▸ &fClick sinistro &7per usare l'oggetto in mano"
+        - "&#7DD3FC▸ &fClick destro &7per svuotare lo slot"
+
+  actions:
+    title: "&8Azioni al Click &#38BDF8» &8{npc}"
+    entry:
+      name: "&#7DD3FCAzione #{number}"
+      lore:
+        - "&7Click: &f{click}"
+        - "&7Tipo: &f{type}"
+        - "&7Valore: &f{value}"
+        - ""
+        - "&#7DD3FC▸ &fClick destro &7per rimuovere"
+    add:
+      name: "&aAggiungi Azione"
+      lore:
+        - "&7Esempio: &fright console give {player} diamond"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per scrivere una nuova azione"
+
+  shop:
+    title: "&8Negozio &#38BDF8» &8{npc}"
+    unlimited: "∞"
+    empty:
+      name: "&#7DD3FCNiente in vendita"
+      lore:
+        - "&7Torna più tardi."
+    entry:
+      lore:
+        - ""
+        - "&7Prezzo: &#7DD3FC{price}"
+        - "&7Scorte: &f{stock}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per comprarne uno"
+        - "&#7DD3FC▸ &fShift-click &7per comprarne uno stack"
+
+  shop-editor:
+    title: "&8Modifica Negozio &#38BDF8» &8{npc}"
+    entry:
+      lore:
+        - ""
+        - "&7Prezzo: &#7DD3FC{price}"
+        - "&7Scorte: &f{stock}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per cambiare il prezzo"
+        - "&#7DD3FC▸ &fShift-click &7per rifornire dall'inventario"
+        - "&#7DD3FC▸ &fClick destro &7per riprenderlo"
+      admin-lore:
+        - ""
+        - "&7Prezzo: &#7DD3FC{price}"
+        - "&7Scorte: &f{stock}"
+        - ""
+        - "&#7DD3FC▸ &fClick sinistro &7per cambiare il prezzo"
+        - "&#7DD3FC▸ &fClick destro &7per toglierlo"
+    add:
+      name: "&aVendi l'Oggetto in Mano"
+      lore:
+        - "&7Metti in vendita l'oggetto che hai in mano."
+        - ""
+        - "&7In vendita: &f{count}&8/&f{capacity}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per scegliere il prezzo"
+    toggle:
+      name: "&#7DD3FCStato del Negozio"
+      lore:
+        - "&7Stato: {value}"
+        - ""
+        - "&#7DD3FC▸ &fClicca &7per attivare o disattivare"

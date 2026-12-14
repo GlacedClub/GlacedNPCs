@@ -1,0 +1,57 @@
+name: GlacedNPCs
+version: '${project.version}'
+main: club.glaced.npcs.GlacedNPCs
+api-version: '1.21'
+author: Glaced
+description: Packet NPCs and holograms, with NPCs players can own, dress and turn into shops.
+softdepend: [PlaceholderAPI, Vault, WorldGuard, ProtectionStones]
+
+commands:
+  npc:
+    description: Create and edit NPCs.
+    aliases: [gnpc, npcs]
+  hologram:
+    description: Create and edit holograms.
+    aliases: [holo, gholo, holograms]
+
+permissions:
+  glacednpcs.admin:
+    description: Everything, including editing NPCs owned by other players.
+    default: op
+    children:
+      glacednpcs.command.npc: true
+      glacednpcs.command.hologram: true
+      glacednpcs.generator: true
+      glacednpcs.bypass.region: true
+      glacednpcs.bypass.limit: true
+      glacednpcs.feature.glow: true
+      glacednpcs.feature.chunkloader: true
+      glacednpcs.feature.shop: true
+      glacednpcs.feature.mirrorskin: true
+  glacednpcs.command.npc:
+    description: Use /npc.
+    default: op
+  glacednpcs.command.hologram:
+    description: Use /hologram.
+    default: op
+  glacednpcs.generator:
+    description: Place your own NPC with the generator item.
+    default: true
+  glacednpcs.bypass.region:
+    description: Place NPCs outside your own regions.
+    default: op
+  glacednpcs.bypass.limit:
+    description: Place more NPCs than your limit.
+    default: op
+  glacednpcs.feature.glow:
+    description: Change the glow of your NPCs.
+    default: true
+  glacednpcs.feature.chunkloader:
+    description: Turn on the chunk loader of your NPCs.
+    default: op
+  glacednpcs.feature.shop:
+    description: Turn your NPCs into shops.
+    default: true
+  glacednpcs.feature.mirrorskin:
+    description: Make your NPCs show each player their own skin.
+    default: true
