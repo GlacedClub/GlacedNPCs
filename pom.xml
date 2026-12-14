@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>club.glaced</groupId>
-    <artifactId>glacednpcs</artifactId>
+    <artifactId>npcs</artifactId>
     <version>1.0.0</version>
     <name>GlacedNPCs</name>
 
