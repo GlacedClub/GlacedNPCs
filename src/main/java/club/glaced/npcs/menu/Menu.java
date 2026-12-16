@@ -12,6 +12,7 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -73,15 +74,53 @@ public abstract class Menu implements InventoryHolder {
     }
 
     /**
-     * Fills the outer frame of the menu with the decorative panes.
+     * Fills the whole menu with decorative panes: light blue on the edges, white in the corners and gray inside.
+     * Buttons placed afterwards replace the panes.
      */
     protected void frame() {
-        ItemStack pane = messages().icon(Material.LIGHT_BLUE_STAINED_GLASS_PANE, "menus.common.frame");
+        Button edge = Button.display(pane(Material.LIGHT_BLUE_STAINED_GLASS_PANE));
+        Button corner = Button.display(pane(Material.WHITE_STAINED_GLASS_PANE));
+        Button inside = Button.display(pane(Material.GRAY_STAINED_GLASS_PANE));
         int size = rows() * ROW;
         for (int slot = 0; slot < size; slot++) {
-            boolean edge = slot < ROW || slot >= size - ROW || slot % ROW == 0 || slot % ROW == ROW - 1;
-            if (edge) set(slot, Button.display(pane));
+            boolean top = slot < ROW;
+            boolean bottom = slot >= size - ROW;
+            boolean side = slot % ROW == 0 || slot % ROW == ROW - 1;
+            boolean corners = (top || bottom) && side;
+            set(slot, corners ? corner : top || bottom || side ? edge : inside);
         }
+    }
+
+    /**
+     * Places buttons side by side on a row, centered between the frame's edges and with a gap in the middle
+     * when there is an even number of them.
+     */
+    protected void row(int row, List<Button> buttons) {
+        int count = buttons.size();
+        if (count == 0) return;
+        int[] columns = columns(count);
+        for (int index = 0; index < count; index++) set(row, columns[index], buttons.get(index));
+    }
+
+    private static int[] columns(int count) {
+        int center = ROW / 2;
+        int[] columns = new int[count];
+        if (count <= 3) {
+            for (int index = 0; index < count; index++) columns[index] = center + (2 * index - (count - 1));
+        } else if (count % 2 == 1) {
+            for (int index = 0; index < count; index++) columns[index] = center - count / 2 + index;
+        } else {
+            int half = count / 2;
+            for (int index = 0; index < half; index++) {
+                columns[index] = center - half + index;
+                columns[half + index] = center + 1 + index;
+            }
+        }
+        return columns;
+    }
+
+    private ItemStack pane(Material material) {
+        return messages().icon(material, "menus.common.frame");
     }
 
     protected Button backButton(Runnable back) {

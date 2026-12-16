@@ -12,4 +12,8 @@ public enum HandMovement {
     public HandMovement next() {
         return values()[(ordinal() + 1) % values().length];
     }
+
+    public HandMovement previous() {
+        return values()[(ordinal() + values().length - 1) % values().length];
+    }
 }

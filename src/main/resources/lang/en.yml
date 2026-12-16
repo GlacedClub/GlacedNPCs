@@ -182,7 +182,7 @@ items:
       - "&7dress it, make it talk and"
       - "&7turn it into a shop."
       - ""
-      - "&#7DD3FC▸ &fRight-click &7a block to place"
+      - "&e▸ Right-Click a block to place"
 
 menus:
   common:
@@ -218,18 +218,28 @@ menus:
 
   editor:
     title: "&8Editing NPC &#38BDF8» &8{npc}"
+    info:
+      name: "&#7DD3FC&l{npc}"
+      lore:
+        - "&8NPC"
+        - ""
+        - "&7Name: &f{name}"
+        - "&7Owner: &f{owner}"
+        - "&7Where: &f{world} &8· &f{x} {y} {z}"
+        - ""
+        - "&8Every change is saved as you make it."
     name:
-      name: "&#7DD3FCName"
+      name: "&#7DD3FCChange Name"
       lore:
         - "&8Option"
         - ""
-        - "&7The name shown above the NPC."
+        - "&7The name shown above your NPC."
         - ""
-        - "&7Current: &f{value}"
+        - "&7Current name: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to change it"
+        - "&e▸ Click to change name"
     skin:
-      name: "&#7DD3FCAppearance"
+      name: "&#7DD3FCChange Appearance"
       mirror: "&fEach viewer's own skin"
       lore:
         - "&8Option"
@@ -237,42 +247,62 @@ menus:
         - "&7Wear the skin of any player"
         - "&7or an image link."
         - ""
-        - "&7Current: &f{value}"
+        - "&7Current appearance: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to change the skin"
-        - "&#7DD3FC▸ &fRight-click &7to mirror each viewer"
+        - "&e▸ Left-Click to change skin"
+        - "&e▸ Right-Click to mirror each viewer"
     pose:
-      name: "&#7DD3FCPose"
+      name: "&#7DD3FCChange Pose"
       lore:
         - "&8Option"
         - ""
-        - "&7How your NPC stands."
+        - "&7Change the pose of your NPC:"
+        - "{poses}"
         - ""
-        - "&7Current: &f{value}"
-        - ""
-        - "&#7DD3FC▸ &fLeft-click &7next pose"
-        - "&#7DD3FC▸ &fRight-click &7previous pose"
-    phrases:
-      name: "&#7DD3FCGreeting Phrases"
+        - "&e▸ Left-Click for the next pose"
+        - "&e▸ Right-Click for the previous one"
+    glow:
+      name: "&#7DD3FCGlow"
       lore:
         - "&8Option"
         - ""
-        - "&7What players read when they"
-        - "&7click your NPC."
+        - "&7Draws an outline around your NPC,"
+        - "&7visible through walls."
         - ""
-        - "&7Phrases: &f{count}"
+        - "&7Color: {value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to manage the phrases"
+        - "&e▸ Left-Click for the next color"
+        - "&e▸ Right-Click for the previous one"
+    scale:
+      name: "&#7DD3FCChange Size"
+      lore:
+        - "&8Admin"
+        - ""
+        - "&7Makes your NPC smaller or giant."
+        - ""
+        - "&7Current size: &fx{value}"
+        - ""
+        - "&e▸ Left-Click to grow &8(shift +1)"
+        - "&e▸ Right-Click to shrink &8(shift -1)"
+    equipment:
+      name: "&#7DD3FCEquipment"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Dress your NPC with armor"
+        - "&7and items in its hands."
+        - ""
+        - "&e▸ Click to open equipment"
     hand:
       name: "&#7DD3FCHand Movement"
       lore:
         - "&8Option"
         - ""
-        - "&7Makes your NPC swing its arm."
+        - "&7Makes your NPC swing its arm:"
+        - "{modes}"
         - ""
-        - "&7Mode: &f{value}"
-        - ""
-        - "&#7DD3FC▸ &fClick &7to change the mode"
+        - "&e▸ Left-Click for the next mode"
+        - "&e▸ Right-Click for the previous one"
     look:
       name: "&#7DD3FCLook at Players"
       lore:
@@ -283,50 +313,18 @@ menus:
         - ""
         - "&7Status: {value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to toggle"
-    glow:
-      name: "&#7DD3FCGlow"
+        - "&e▸ Click to toggle"
+    phrases:
+      name: "&#7DD3FCGreeting Phrases"
       lore:
         - "&8Option"
         - ""
-        - "&7An outline visible through walls."
+        - "&7What players read when they"
+        - "&7click your NPC."
         - ""
-        - "&7Color: {value}"
+        - "&7Phrases: &f{count}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7next color"
-        - "&#7DD3FC▸ &fRight-click &7previous color"
-    equipment:
-      name: "&#7DD3FCEquipment"
-      lore:
-        - "&8Option"
-        - ""
-        - "&7Dress your NPC with armor"
-        - "&7and items in its hands."
-        - ""
-        - "&#7DD3FC▸ &fClick &7to open"
-    chunk-loader:
-      name: "&#7DD3FCChunk Loader"
-      lore:
-        - "&8Option"
-        - ""
-        - "&7Keeps chunks loaded in a"
-        - "&#7DD3FC{radius} chunk radius &7around your NPC."
-        - ""
-        - "&7Status: {value}"
-        - ""
-        - "&#7DD3FC▸ &fClick &7to toggle"
-    shop:
-      name: "&#7DD3FCShop"
-      lore:
-        - "&8Option"
-        - ""
-        - "&7Sell items to the players"
-        - "&7who right click your NPC."
-        - ""
-        - "&7Status: {value}"
-        - "&7Items: &f{count}"
-        - ""
-        - "&#7DD3FC▸ &fClick &7to manage the shop"
+        - "&e▸ Click to manage phrases"
     actions:
       name: "&#7DD3FCClick Actions"
       lore:
@@ -337,24 +335,36 @@ menus:
         - ""
         - "&7Actions: &f{count}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to manage the actions"
-    scale:
-      name: "&#7DD3FCSize"
+        - "&e▸ Click to manage actions"
+    chunk-loader:
+      name: "&#7DD3FCChunk Loader"
       lore:
-        - "&8Admin"
+        - "&8Option"
         - ""
-        - "&7Makes your NPC smaller or giant."
+        - "&7Keeps chunks loaded in a"
+        - "&#7DD3FC{radius} chunk radius &7around your NPC."
         - ""
-        - "&7Current: &fx{value}"
+        - "&7Status: {value}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7+0.1 &8(shift +1)"
-        - "&#7DD3FC▸ &fRight-click &7-0.1 &8(shift -1)"
+        - "&e▸ Click to toggle!"
+    shop:
+      name: "&#7DD3FCShop"
+      lore:
+        - "&8Option"
+        - ""
+        - "&7Sell items to the players"
+        - "&7who right click your NPC."
+        - ""
+        - "&7Status: {value}"
+        - "&7Items for sale: &f{count}"
+        - ""
+        - "&e▸ Click to manage shop"
     remove:
       name: "&cRemove NPC"
       lore:
         - "&cWARNING: this cannot be undone!"
         - ""
-        - "&#7DD3FC▸ &fClick &7to remove this NPC"
+        - "&e▸ Click to remove this NPC"
 
   editor-done:
     name: "&aDone"
@@ -372,26 +382,26 @@ menus:
         - "&7Owner: &f{owner}"
         - "&7Where: &f{world} {x} {y} {z}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to edit"
-        - "&#7DD3FC▸ &fRight-click &7to teleport"
+        - "&e▸ Left-Click to edit"
+        - "&e▸ Right-Click to teleport"
     create:
       name: "&aCreate NPC"
       lore:
         - "&7Creates an NPC where you stand."
         - ""
-        - "&#7DD3FC▸ &fClick &7to choose its id"
+        - "&e▸ Click to choose its id"
     holograms:
       name: "&#7DD3FCHolograms"
       lore:
         - "&7Manage floating text and items."
         - ""
-        - "&#7DD3FC▸ &fClick &7to open"
+        - "&e▸ Click to open"
     reload:
       name: "&#7DD3FCReload"
       lore:
         - "&7Reloads the config and the language."
         - ""
-        - "&#7DD3FC▸ &fClick &7to reload"
+        - "&e▸ Click to reload"
 
   hologram-list:
     title: "&8Holograms &#38BDF8» &8{count}"
@@ -405,20 +415,20 @@ menus:
         - "&7Lines: &f{lines}"
         - "&7Where: &f{world} {x} {y} {z}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to edit"
-        - "&#7DD3FC▸ &fRight-click &7to teleport"
+        - "&e▸ Left-Click to edit"
+        - "&e▸ Right-Click to teleport"
     create:
       name: "&aCreate Hologram"
       lore:
         - "&7Creates a hologram at your eyes."
         - ""
-        - "&#7DD3FC▸ &fClick &7to choose its id"
+        - "&e▸ Click to choose its id"
     npcs:
       name: "&#7DD3FCNPCs"
       lore:
         - "&7Manage NPCs."
         - ""
-        - "&#7DD3FC▸ &fClick &7to open"
+        - "&e▸ Click to open"
 
   hologram-editor:
     title: "&8Editing hologram &#38BDF8» &8{hologram}"
@@ -431,7 +441,7 @@ menus:
         - ""
         - "&7Lines: &f{count}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to manage the lines"
+        - "&e▸ Click to manage the lines"
     scale:
       name: "&#7DD3FCSize"
       lore:
@@ -439,8 +449,8 @@ menus:
         - ""
         - "&7Current: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7+0.1 &8(&fShift &7+1&8)"
-        - "&#7DD3FC▸ &fRight-click &7-0.1 &8(&fShift &7-1&8)"
+        - "&e▸ Left-Click +0.1 &8(shift +1)"
+        - "&e▸ Right-Click -0.1 &8(shift -1)"
     background:
       name: "&#7DD3FCBackground"
       lore:
@@ -448,7 +458,7 @@ menus:
         - ""
         - "&7Current: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to change it"
+        - "&e▸ Click to change it"
     shadow:
       name: "&#7DD3FCText Shadow"
       lore:
@@ -456,25 +466,25 @@ menus:
         - ""
         - "&7Current: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to toggle"
+        - "&e▸ Click to toggle"
     move:
       name: "&#7DD3FCMove Here"
       lore:
         - "&7Moves the hologram to where you stand."
         - ""
-        - "&#7DD3FC▸ &fClick &7to move it"
+        - "&e▸ Click to move it"
     teleport:
       name: "&#7DD3FCTeleport"
       lore:
         - "&7Go to the hologram."
         - ""
-        - "&#7DD3FC▸ &fClick &7to teleport"
+        - "&e▸ Click to teleport"
     remove:
       name: "&cRemove Hologram"
       lore:
         - "&7Deletes this hologram."
         - ""
-        - "&#7DD3FC▸ &fClick &7to remove it"
+        - "&e▸ Click to remove it"
 
   hologram-lines:
     title: "&8Hologram lines &#38BDF8» &8{hologram}"
@@ -483,13 +493,13 @@ menus:
       lore:
         - "&f{line}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to edit"
-        - "&#7DD3FC▸ &fShift-click &7to insert above"
-        - "&#7DD3FC▸ &fRight-click &7to remove"
+        - "&e▸ Left-Click to edit"
+        - "&e▸ Shift-Click to insert above"
+        - "&e▸ Right-Click to remove"
     add:
       name: "&aAdd Line"
       lore:
-        - "&#7DD3FC▸ &fClick &7to write a new line"
+        - "&e▸ Click to write a new line"
 
   phrases:
     title: "&8NPC Phrases &#38BDF8» &8{npc}"
@@ -499,24 +509,24 @@ menus:
       lore:
         - "&f{phrase}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to edit"
-        - "&#7DD3FC▸ &fRight-click &7to remove"
+        - "&e▸ Left-Click to edit"
+        - "&e▸ Right-Click to remove"
     add:
       name: "&aAdd Phrase"
       lore:
-        - "&#7DD3FC▸ &fClick &7to write a new phrase"
+        - "&e▸ Click to write a new phrase"
     mode:
       name: "&#7DD3FCOrder"
       lore:
         - "&7Mode: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to switch"
+        - "&e▸ Click to switch"
     clear:
       name: "&cClear All Phrases"
       lore:
         - "&cWARNING: this cannot be undone!"
         - ""
-        - "&#7DD3FC▸ &fClick &7to clear every phrase"
+        - "&e▸ Click to clear every phrase"
 
   equipment:
     title: "&8NPC Equipment &#38BDF8» &8{npc}"
@@ -525,13 +535,13 @@ menus:
       lore:
         - "&7Empty."
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to use the item in your hand"
+        - "&e▸ Left-Click to use the item in your hand"
     worn:
       lore:
         - ""
         - "&8{slot}"
-        - "&#7DD3FC▸ &fLeft-click &7to use the item in your hand"
-        - "&#7DD3FC▸ &fRight-click &7to empty the slot"
+        - "&e▸ Left-Click to use the item in your hand"
+        - "&e▸ Right-Click to empty the slot"
 
   actions:
     title: "&8Click Actions &#38BDF8» &8{npc}"
@@ -542,13 +552,13 @@ menus:
         - "&7Type: &f{type}"
         - "&7Value: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fRight-click &7to remove"
+        - "&e▸ Right-Click to remove"
     add:
       name: "&aAdd Action"
       lore:
         - "&7Example: &fright console give {player} diamond"
         - ""
-        - "&#7DD3FC▸ &fClick &7to write a new action"
+        - "&e▸ Click to write a new action"
 
   shop:
     title: "&8Shop &#38BDF8» &8{npc}"
@@ -563,8 +573,8 @@ menus:
         - "&7Price: &#7DD3FC{price}"
         - "&7Stock: &f{stock}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to buy one"
-        - "&#7DD3FC▸ &fShift-click &7to buy a stack"
+        - "&e▸ Click to buy one"
+        - "&e▸ Shift-Click to buy a stack"
 
   shop-editor:
     title: "&8Shop Editor &#38BDF8» &8{npc}"
@@ -574,16 +584,16 @@ menus:
         - "&7Price: &#7DD3FC{price}"
         - "&7Stock: &f{stock}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to change the price"
-        - "&#7DD3FC▸ &fShift-click &7to restock from your inventory"
-        - "&#7DD3FC▸ &fRight-click &7to take it back"
+        - "&e▸ Left-Click to change the price"
+        - "&e▸ Shift-Click to restock from your inventory"
+        - "&e▸ Right-Click to take it back"
       admin-lore:
         - ""
         - "&7Price: &#7DD3FC{price}"
         - "&7Stock: &f{stock}"
         - ""
-        - "&#7DD3FC▸ &fLeft-click &7to change the price"
-        - "&#7DD3FC▸ &fRight-click &7to remove it"
+        - "&e▸ Left-Click to change the price"
+        - "&e▸ Right-Click to remove it"
     add:
       name: "&aList Held Item"
       lore:
@@ -591,10 +601,10 @@ menus:
         - ""
         - "&7Listed: &f{count}&8/&f{capacity}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to set its price"
+        - "&e▸ Click to set its price"
     toggle:
       name: "&#7DD3FCShop Status"
       lore:
         - "&7Status: {value}"
         - ""
-        - "&#7DD3FC▸ &fClick &7to toggle"
+        - "&e▸ Click to toggle"

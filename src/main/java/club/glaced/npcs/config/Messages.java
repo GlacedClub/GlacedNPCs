@@ -86,9 +86,14 @@ public final class Messages {
         return language.getString(path, fallback.getString(path, ""));
     }
 
+    /**
+     * The lines of a list key. A placeholder value holding line breaks becomes several lines.
+     */
     public List<String> lines(String path, Placeholder... placeholders) {
         List<String> lines = new ArrayList<>();
-        for (String line : rawLines(path)) lines.add(Text.legacy(Placeholder.apply(line, placeholders)));
+        for (String line : rawLines(path)) {
+            for (String part : Placeholder.apply(line, placeholders).split("\n", -1)) lines.add(Text.legacy(part));
+        }
         return lines;
     }
 

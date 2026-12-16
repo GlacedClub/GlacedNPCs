@@ -9,6 +9,7 @@ import club.glaced.npcs.menu.ConfirmMenu;
 import club.glaced.npcs.menu.Menu;
 import club.glaced.npcs.menu.MenuClick;
 import club.glaced.npcs.util.Position;
+import club.glaced.npcs.util.item.ItemBuilder;
 import club.glaced.npcs.util.text.Placeholder;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -53,7 +54,8 @@ final class HologramEditorMenu extends Menu {
         set(1, 4, Button.of(icon(Material.SLIME_BALL, "scale", Placeholder.of("value", scaleText())), this::clickScale));
         set(1, 6, Button.of(icon(Material.BLACK_DYE, "background", Placeholder.of("value", backgroundText())),
                 click -> cycleBackground()));
-        set(2, 2, Button.of(icon(Material.GLOWSTONE_DUST, "shadow", Placeholder.of("value", toggleText(hologram.style().shadow()))),
+        set(2, 2, Button.of(ItemBuilder.of(icon(Material.GLOWSTONE_DUST, "shadow",
+                        Placeholder.of("value", toggleText(hologram.style().shadow())))).glint(hologram.style().shadow()).build(),
                 click -> change(hologram.style().withShadow(!hologram.style().shadow()))));
         set(2, 4, Button.of(icon(Material.ENDER_PEARL, "move"), click -> moveHere()));
         set(2, 6, Button.of(icon(Material.COMPASS, "teleport"), click -> teleport()));

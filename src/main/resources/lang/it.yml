@@ -182,7 +182,7 @@ items:
       - "&7vestilo, fallo parlare e"
       - "&7trasformalo in un negozio."
       - ""
-      - "&#7DD3FC▸ &fClick destro &7su un blocco per piazzarlo"
+      - "&e▸ Click destro su un blocco per piazzarlo"
 
 menus:
   common:
@@ -218,18 +218,28 @@ menus:
 
   editor:
     title: "&8Modifica NPC &#38BDF8» &8{npc}"
+    info:
+      name: "&#7DD3FC&l{npc}"
+      lore:
+        - "&8NPC"
+        - ""
+        - "&7Nome: &f{name}"
+        - "&7Proprietario: &f{owner}"
+        - "&7Dove: &f{world} &8· &f{x} {y} {z}"
+        - ""
+        - "&8Ogni modifica viene salvata subito."
     name:
-      name: "&#7DD3FCNome"
+      name: "&#7DD3FCCambia Nome"
       lore:
         - "&8Opzione"
         - ""
-        - "&7Il nome mostrato sopra l'NPC."
+        - "&7Il nome mostrato sopra il tuo NPC."
         - ""
-        - "&7Attuale: &f{value}"
+        - "&7Nome attuale: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per cambiarlo"
+        - "&e▸ Clicca per cambiare nome"
     skin:
-      name: "&#7DD3FCAspetto"
+      name: "&#7DD3FCCambia Aspetto"
       mirror: "&fLa skin di chi guarda"
       lore:
         - "&8Opzione"
@@ -237,42 +247,62 @@ menus:
         - "&7Indossa la skin di un giocatore"
         - "&7o di un link a un'immagine."
         - ""
-        - "&7Attuale: &f{value}"
+        - "&7Aspetto attuale: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per cambiare skin"
-        - "&#7DD3FC▸ &fClick destro &7per riflettere chi guarda"
+        - "&e▸ Click sinistro per cambiare skin"
+        - "&e▸ Click destro per mostrare a ognuno la sua"
     pose:
-      name: "&#7DD3FCPosa"
+      name: "&#7DD3FCCambia Posa"
       lore:
         - "&8Opzione"
         - ""
-        - "&7Come sta il tuo NPC."
+        - "&7Cambia la posa del tuo NPC:"
+        - "{poses}"
         - ""
-        - "&7Attuale: &f{value}"
-        - ""
-        - "&#7DD3FC▸ &fClick sinistro &7posa successiva"
-        - "&#7DD3FC▸ &fClick destro &7posa precedente"
-    phrases:
-      name: "&#7DD3FCFrasi di Saluto"
+        - "&e▸ Click sinistro per la posa successiva"
+        - "&e▸ Click destro per la precedente"
+    glow:
+      name: "&#7DD3FCAlone"
       lore:
         - "&8Opzione"
         - ""
-        - "&7Cosa leggono i giocatori"
-        - "&7quando cliccano il tuo NPC."
+        - "&7Disegna un contorno attorno al tuo NPC,"
+        - "&7visibile anche attraverso i muri."
         - ""
-        - "&7Frasi: &f{count}"
+        - "&7Colore: {value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per gestire le frasi"
+        - "&e▸ Click sinistro per il colore successivo"
+        - "&e▸ Click destro per il precedente"
+    scale:
+      name: "&#7DD3FCCambia Dimensione"
+      lore:
+        - "&8Admin"
+        - ""
+        - "&7Rende il tuo NPC piccolo o gigante."
+        - ""
+        - "&7Dimensione attuale: &fx{value}"
+        - ""
+        - "&e▸ Click sinistro per ingrandire &8(shift +1)"
+        - "&e▸ Click destro per rimpicciolire &8(shift -1)"
+    equipment:
+      name: "&#7DD3FCEquipaggiamento"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Vesti il tuo NPC con armature"
+        - "&7e oggetti nelle mani."
+        - ""
+        - "&e▸ Clicca per aprire l'equipaggiamento"
     hand:
-      name: "&#7DD3FCMovimento della Mano"
+      name: "&#7DD3FCMovimento Mano"
       lore:
         - "&8Opzione"
         - ""
-        - "&7Il tuo NPC muove il braccio."
+        - "&7Fa muovere il braccio al tuo NPC:"
+        - "{modes}"
         - ""
-        - "&7Modalità: &f{value}"
-        - ""
-        - "&#7DD3FC▸ &fClicca &7per cambiare modalità"
+        - "&e▸ Click sinistro per la modalità successiva"
+        - "&e▸ Click destro per la precedente"
     look:
       name: "&#7DD3FCGuarda i Giocatori"
       lore:
@@ -283,50 +313,18 @@ menus:
         - ""
         - "&7Stato: {value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per attivare o disattivare"
-    glow:
-      name: "&#7DD3FCBagliore"
+        - "&e▸ Clicca per attivare o disattivare"
+    phrases:
+      name: "&#7DD3FCFrasi di Saluto"
       lore:
         - "&8Opzione"
         - ""
-        - "&7Un contorno visibile attraverso i muri."
+        - "&7Cosa leggono i giocatori quando"
+        - "&7cliccano il tuo NPC."
         - ""
-        - "&7Colore: {value}"
+        - "&7Frasi: &f{count}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7colore successivo"
-        - "&#7DD3FC▸ &fClick destro &7colore precedente"
-    equipment:
-      name: "&#7DD3FCEquipaggiamento"
-      lore:
-        - "&8Opzione"
-        - ""
-        - "&7Vesti il tuo NPC con armature"
-        - "&7e oggetti in mano."
-        - ""
-        - "&#7DD3FC▸ &fClicca &7per aprire"
-    chunk-loader:
-      name: "&#7DD3FCChunk Loader"
-      lore:
-        - "&8Opzione"
-        - ""
-        - "&7Tiene caricati i chunk in un"
-        - "&7raggio di &#7DD3FC{radius} chunk &7dal tuo NPC."
-        - ""
-        - "&7Stato: {value}"
-        - ""
-        - "&#7DD3FC▸ &fClicca &7per attivare o disattivare"
-    shop:
-      name: "&#7DD3FCNegozio"
-      lore:
-        - "&8Opzione"
-        - ""
-        - "&7Vendi oggetti ai giocatori che"
-        - "&7cliccano col destro il tuo NPC."
-        - ""
-        - "&7Stato: {value}"
-        - "&7Oggetti: &f{count}"
-        - ""
-        - "&#7DD3FC▸ &fClicca &7per gestire il negozio"
+        - "&e▸ Clicca per gestire le frasi"
     actions:
       name: "&#7DD3FCAzioni al Click"
       lore:
@@ -337,24 +335,36 @@ menus:
         - ""
         - "&7Azioni: &f{count}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per gestire le azioni"
-    scale:
-      name: "&#7DD3FCDimensione"
+        - "&e▸ Clicca per gestire le azioni"
+    chunk-loader:
+      name: "&#7DD3FCChunk Loader"
       lore:
-        - "&8Admin"
+        - "&8Opzione"
         - ""
-        - "&7Rende il tuo NPC più piccolo o gigante."
+        - "&7Tiene caricati i chunk in un"
+        - "&7raggio di &#7DD3FC{radius} chunk &7attorno al tuo NPC."
         - ""
-        - "&7Current: &fx{value}"
+        - "&7Stato: {value}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7+0.1 &8(shift +1)"
-        - "&#7DD3FC▸ &fClick destro &7-0.1 &8(shift -1)"
+        - "&e▸ Clicca per attivare o disattivare!"
+    shop:
+      name: "&#7DD3FCNegozio"
+      lore:
+        - "&8Opzione"
+        - ""
+        - "&7Vendi oggetti ai giocatori"
+        - "&7che cliccano col destro il tuo NPC."
+        - ""
+        - "&7Stato: {value}"
+        - "&7Oggetti in vendita: &f{count}"
+        - ""
+        - "&e▸ Clicca per gestire il negozio"
     remove:
-      name: "&cRimuovi NPC"
+      name: "&cElimina NPC"
       lore:
         - "&cATTENZIONE: non si può annullare!"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per rimuovere questo NPC"
+        - "&e▸ Clicca per eliminare questo NPC"
 
   editor-done:
     name: "&aFatto"
@@ -372,26 +382,26 @@ menus:
         - "&7Proprietario: &f{owner}"
         - "&7Dove: &f{world} {x} {y} {z}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per modificarlo"
-        - "&#7DD3FC▸ &fClick destro &7per teletrasportarti"
+        - "&e▸ Click sinistro per modificarlo"
+        - "&e▸ Click destro per teletrasportarti"
     create:
       name: "&aCrea NPC"
       lore:
         - "&7Crea un NPC dove ti trovi."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per scegliere l'id"
+        - "&e▸ Clicca per scegliere l'id"
     holograms:
       name: "&#7DD3FCOlogrammi"
       lore:
         - "&7Gestisci testi e oggetti fluttuanti."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per aprire"
+        - "&e▸ Clicca per aprire"
     reload:
       name: "&#7DD3FCRicarica"
       lore:
         - "&7Ricarica config e lingua."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per ricaricare"
+        - "&e▸ Clicca per ricaricare"
 
   hologram-list:
     title: "&8Ologrammi &#38BDF8» &8{count}"
@@ -405,20 +415,20 @@ menus:
         - "&7Righe: &f{lines}"
         - "&7Dove: &f{world} {x} {y} {z}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per modificarlo"
-        - "&#7DD3FC▸ &fClick destro &7per teletrasportarti"
+        - "&e▸ Click sinistro per modificarlo"
+        - "&e▸ Click destro per teletrasportarti"
     create:
       name: "&aCrea Ologramma"
       lore:
         - "&7Crea un ologramma all'altezza degli occhi."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per scegliere l'id"
+        - "&e▸ Clicca per scegliere l'id"
     npcs:
       name: "&#7DD3FCNPC"
       lore:
         - "&7Gestisci gli NPC."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per aprire"
+        - "&e▸ Clicca per aprire"
 
   hologram-editor:
     title: "&8Modifica ologramma &#38BDF8» &8{hologram}"
@@ -431,7 +441,7 @@ menus:
         - ""
         - "&7Righe: &f{count}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per gestire le righe"
+        - "&e▸ Clicca per gestire le righe"
     scale:
       name: "&#7DD3FCDimensione"
       lore:
@@ -439,8 +449,8 @@ menus:
         - ""
         - "&7Attuale: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7+0.1 &8(&fShift &7+1&8)"
-        - "&#7DD3FC▸ &fClick destro &7-0.1 &8(&fShift &7-1&8)"
+        - "&e▸ Click sinistro +0.1 &8(shift +1)"
+        - "&e▸ Click destro -0.1 &8(shift -1)"
     background:
       name: "&#7DD3FCSfondo"
       lore:
@@ -448,7 +458,7 @@ menus:
         - ""
         - "&7Attuale: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per cambiarlo"
+        - "&e▸ Clicca per cambiarlo"
     shadow:
       name: "&#7DD3FCOmbra del Testo"
       lore:
@@ -456,25 +466,25 @@ menus:
         - ""
         - "&7Attuale: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per attivarla o disattivarla"
+        - "&e▸ Clicca per attivarla o disattivarla"
     move:
       name: "&#7DD3FCSposta Qui"
       lore:
         - "&7Sposta l'ologramma dove ti trovi."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per spostarlo"
+        - "&e▸ Clicca per spostarlo"
     teleport:
       name: "&#7DD3FCTeletrasporto"
       lore:
         - "&7Vai dall'ologramma."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per teletrasportarti"
+        - "&e▸ Clicca per teletrasportarti"
     remove:
       name: "&cElimina Ologramma"
       lore:
         - "&7Cancella questo ologramma."
         - ""
-        - "&#7DD3FC▸ &fClicca &7per eliminarlo"
+        - "&e▸ Clicca per eliminarlo"
 
   hologram-lines:
     title: "&8Righe ologramma &#38BDF8» &8{hologram}"
@@ -483,13 +493,13 @@ menus:
       lore:
         - "&f{line}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per modificarla"
-        - "&#7DD3FC▸ &fShift-click &7per inserirne una sopra"
-        - "&#7DD3FC▸ &fClick destro &7per rimuoverla"
+        - "&e▸ Click sinistro per modificarla"
+        - "&e▸ Shift-Click per inserirne una sopra"
+        - "&e▸ Click destro per rimuoverla"
     add:
       name: "&aAggiungi Riga"
       lore:
-        - "&#7DD3FC▸ &fClicca &7per scrivere una nuova riga"
+        - "&e▸ Clicca per scrivere una nuova riga"
 
   phrases:
     title: "&8Frasi NPC &#38BDF8» &8{npc}"
@@ -499,24 +509,24 @@ menus:
       lore:
         - "&f{phrase}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per modificare"
-        - "&#7DD3FC▸ &fClick destro &7per rimuovere"
+        - "&e▸ Click sinistro per modificare"
+        - "&e▸ Click destro per rimuovere"
     add:
       name: "&aAggiungi Frase"
       lore:
-        - "&#7DD3FC▸ &fClicca &7per scrivere una nuova frase"
+        - "&e▸ Clicca per scrivere una nuova frase"
     mode:
       name: "&#7DD3FCOrdine"
       lore:
         - "&7Modalità: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per cambiare"
+        - "&e▸ Clicca per cambiare"
     clear:
       name: "&cCancella Tutte le Frasi"
       lore:
         - "&cATTENZIONE: non si può annullare!"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per cancellarle tutte"
+        - "&e▸ Clicca per cancellarle tutte"
 
   equipment:
     title: "&8Equipaggiamento NPC &#38BDF8» &8{npc}"
@@ -525,13 +535,13 @@ menus:
       lore:
         - "&7Vuoto."
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per usare l'oggetto in mano"
+        - "&e▸ Click sinistro per usare l'oggetto in mano"
     worn:
       lore:
         - ""
         - "&8{slot}"
-        - "&#7DD3FC▸ &fClick sinistro &7per usare l'oggetto in mano"
-        - "&#7DD3FC▸ &fClick destro &7per svuotare lo slot"
+        - "&e▸ Click sinistro per usare l'oggetto in mano"
+        - "&e▸ Click destro per svuotare lo slot"
 
   actions:
     title: "&8Azioni al Click &#38BDF8» &8{npc}"
@@ -542,13 +552,13 @@ menus:
         - "&7Tipo: &f{type}"
         - "&7Valore: &f{value}"
         - ""
-        - "&#7DD3FC▸ &fClick destro &7per rimuovere"
+        - "&e▸ Click destro per rimuovere"
     add:
       name: "&aAggiungi Azione"
       lore:
         - "&7Esempio: &fright console give {player} diamond"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per scrivere una nuova azione"
+        - "&e▸ Clicca per scrivere una nuova azione"
 
   shop:
     title: "&8Negozio &#38BDF8» &8{npc}"
@@ -563,8 +573,8 @@ menus:
         - "&7Prezzo: &#7DD3FC{price}"
         - "&7Scorte: &f{stock}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per comprarne uno"
-        - "&#7DD3FC▸ &fShift-click &7per comprarne uno stack"
+        - "&e▸ Clicca per comprarne uno"
+        - "&e▸ Shift-Click per comprarne uno stack"
 
   shop-editor:
     title: "&8Modifica Negozio &#38BDF8» &8{npc}"
@@ -574,16 +584,16 @@ menus:
         - "&7Prezzo: &#7DD3FC{price}"
         - "&7Scorte: &f{stock}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per cambiare il prezzo"
-        - "&#7DD3FC▸ &fShift-click &7per rifornire dall'inventario"
-        - "&#7DD3FC▸ &fClick destro &7per riprenderlo"
+        - "&e▸ Click sinistro per cambiare il prezzo"
+        - "&e▸ Shift-Click per rifornire dall'inventario"
+        - "&e▸ Click destro per riprenderlo"
       admin-lore:
         - ""
         - "&7Prezzo: &#7DD3FC{price}"
         - "&7Scorte: &f{stock}"
         - ""
-        - "&#7DD3FC▸ &fClick sinistro &7per cambiare il prezzo"
-        - "&#7DD3FC▸ &fClick destro &7per toglierlo"
+        - "&e▸ Click sinistro per cambiare il prezzo"
+        - "&e▸ Click destro per toglierlo"
     add:
       name: "&aVendi l'Oggetto in Mano"
       lore:
@@ -591,10 +601,10 @@ menus:
         - ""
         - "&7In vendita: &f{count}&8/&f{capacity}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per scegliere il prezzo"
+        - "&e▸ Clicca per scegliere il prezzo"
     toggle:
       name: "&#7DD3FCStato del Negozio"
       lore:
         - "&7Stato: {value}"
         - ""
-        - "&#7DD3FC▸ &fClicca &7per attivare o disattivare"
+        - "&e▸ Clicca per attivare o disattivare"
