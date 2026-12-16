@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Minecraft-1.21%2B-7DD3FC?style=flat-square" alt="Minecraft 1.21+">
-  <img src="https://img.shields.io/badge/Spigot%20%7C%20Paper-supported-7DD3FC?style=flat-square" alt="Spigot and Paper">
-  <img src="https://img.shields.io/badge/Java-21-7DD3FC?style=flat-square" alt="Java 21">
-  <img src="https://img.shields.io/badge/License-GPL--3.0-7DD3FC?style=flat-square" alt="GPL-3.0">
+  <img src="https://img.shields.io/badge/Minecraft-1.21%2B-0E52FD?style=flat-square" alt="Minecraft 1.21+">
+  <img src="https://img.shields.io/badge/Spigot%20%7C%20Paper-supported-0E52FD?style=flat-square" alt="Spigot and Paper">
+  <img src="https://img.shields.io/badge/Java-21-0E52FD?style=flat-square" alt="Java 21">
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0E52FD?style=flat-square" alt="GPL-3.0">
 </p>
 
 **GlacedNPCs** is a modular and lightweight NPC and hologram plugin for Spigot and Paper. Every NPC and hologram is sent to the players as packets, so nothing is added to the world and nothing is saved in your chunks. Everything is edited in game from menus, and players can own, dress and monetize NPCs of their own.
@@ -42,7 +42,7 @@
 
 **For developers**
 - A small API and two events, see [API](#api)
-- Colors everywhere: `&b`, `&#7DD3FC` and `<gradient:#7DD3FC:#FFFFFF>gradients</gradient>`
+- Colors everywhere: `&b`, `&#0E52FD` and `<gradient:#0E52FD:#FFFFFF>gradients</gradient>`
 
 ## Requirements
 
@@ -158,7 +158,7 @@ guide.setGlow(NpcGlow.AQUA);
 guide.phrases().add("Welcome!");
 guide.markChanged();
 
-api.holograms().create("welcome", location, List.of("<gradient:#7DD3FC:#FFFFFF>Welcome</gradient>", "item:diamond"));
+api.holograms().create("welcome", location, List.of("<gradient:#0E52FD:#FFFFFF>Welcome</gradient>", "item:diamond"));
 ```
 
 Listen to `NpcInteractEvent` to react to clicks (it can be cancelled) and to `NpcPlaceEvent` to control where players place their NPCs.
